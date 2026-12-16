@@ -44,23 +44,24 @@ posts = [
     },
 ]
 
+posts_by_id = {post['id']: post for post in posts}
+
 
 def index(request):
-    template = 'blog/index.html'
+    """Главная страница: лента всех постов."""
     context = {'posts': posts}
-    return render(request, template, context)
+    return render(request, 'blog/index.html', context)
 
 
 def category_posts(request, category_slug):
-    template = 'blog/category.html'
+    """Страница категории."""
     context = {'category': category_slug}
-    return render(request, template, context)
+    return render(request, 'blog/category.html', context)
 
 
 def post_detail(request, id):
-    template = 'blog/detail.html'
-    post = next((post for post in posts if post['id'] == id), None)
-    if post is None:
+    """Страница поста по его id; 404, если пост не найден."""
+    if id not in posts_by_id:
         raise Http404('Пост не найден')
-    context = {'post': post}
-    return render(request, template, context)
+    context = {'post': posts_by_id[id]}
+    return render(request, 'blog/detail.html', context)
